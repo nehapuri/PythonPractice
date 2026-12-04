@@ -1,0 +1,6 @@
+API response → Python
+response.json() --> Converts received JSON into Python objects.
+
+
+Python → JSON string
+json.dumps() --> Converts Python objects into a JSON-formatted string.
