@@ -37,6 +37,7 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python.API-to-database_data_pipeline.executor": "Run",
     "Python.EmployeeSalaryAnalyzer.executor": "Run",
+    "Python.Pipeline.executor": "Run",
     "Python.fetch_users.executor": "Run",
     "Python.main.executor": "Run",
     "RunOnceActivity.MCP Project settings loaded": "true",

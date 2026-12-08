@@ -4,3 +4,16 @@ response.json() --> Converts received JSON into Python objects.
 
 Python → JSON string
 json.dumps() --> Converts Python objects into a JSON-formatted string.
+
+HTTP status code
+2xx (success): Does nothing; execution continues.
+4xx (client error): Raises an HTTPError.
+5xx (server error): Raises an HTTPError.
+
+Productionizing
+Level	Purpose
+DEBUG	Detailed debugging information
+INFO	Normal pipeline progress
+WARNING	Something unexpected, but processing can continue
+ERROR	An operation failed
+CRITICAL	A serious failure
