@@ -1,5 +1,8 @@
 import requests
 import json
+import logging
+
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 
 def main():
     url = "https://jsonplaceholder.typicode.com/users"
@@ -9,18 +12,21 @@ def main():
         users = response.json()
 
     except requests.exceptions.RequestException as e:
-        print("API request failed ", e)
+        logging.error("API request failed ", e)
         return
 
-    print("Status Code: \n", response.status_code)
-    print("Starting the pipeline...\n")
+    logging.info("Status Code: %s", response.status_code)
+    logging.info("Starting the pipeline...")
 
     valid_users, rejected_users = data_validation(users)
     transformed_users = transform_users(valid_users)
     filename = "transformed_users.json"
-    save_to_json(transformed_users, filename)
+    status = save_to_json(transformed_users, filename)
 
-    print(filename, " is saved and pipeline is completed successfully.")
+    if not status:
+        logging.error("Error while saving transformed users to json file")
+        return
+    logging.info("Pipeline is completed successfully.")
 
 def reject_users(user, rejected_users, reason):
     rejected_users.append({
@@ -42,7 +48,6 @@ def data_validation(users):
     rejected_users = []
     valid_users = []
     for user in users:
-
         if not isinstance(user, dict):
             reject_users(user, rejected_users, "Invalid record format")
             continue
@@ -65,15 +70,16 @@ def data_validation(users):
             continue
 
         add_valid_user(user, valid_users, user_id)
-        print(f"Total records received: {len(users)}")
-        print(f"Valid records: {len(valid_users)}")
-        print(f"Rejected records: {len(rejected_users)}")
+
+    logging.info(f"Total records received %d: {len(users)}")
+    logging.info(f"Valid records %d: {len(valid_users)}")
+    logging.warning(f"Rejected records %d: {len(rejected_users)}")
 
     return valid_users, rejected_users
 
 def transform_users(users):
     transformed_users = []
-    print("Transforming users...")
+    logging.info("Transforming users...")
 
     for user in users:
            transformed_users.append({
@@ -85,8 +91,15 @@ def transform_users(users):
     return transformed_users
 
 def save_to_json(users, filename):
-    with open(filename, 'w') as outfile:
-        json.dump(users, outfile, indent=4)
+    try:
+        with open(filename, 'w') as outfile:
+            json.dump(users, outfile, indent=4)
+            logging.info(f"Saved {len(users)} users to {filename}")
+            return True
+
+    except OSError as e:
+        logging.error("Error while saving users to json file %s",e )
+        return False
 
 if __name__ =="__main__":
     main()
