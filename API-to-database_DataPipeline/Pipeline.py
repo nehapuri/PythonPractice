@@ -12,7 +12,7 @@ def main():
         users = response.json()
 
     except requests.exceptions.RequestException as e:
-        logging.error("API request failed ", e)
+        logging.error("API request failed %s", e)
         return
 
     logging.info("Status Code: %s", response.status_code)
@@ -71,9 +71,9 @@ def data_validation(users):
 
         add_valid_user(user, valid_users, user_id)
 
-    logging.info(f"Total records received %d: {len(users)}")
-    logging.info(f"Valid records %d: {len(valid_users)}")
-    logging.warning(f"Rejected records %d: {len(rejected_users)}")
+    logging.info("Total records received %d: {len(users)}")
+    logging.info("Valid records %d: {len(valid_users)}")
+    logging.warning("Rejected records %d: {len(rejected_users)}")
 
     return valid_users, rejected_users
 
